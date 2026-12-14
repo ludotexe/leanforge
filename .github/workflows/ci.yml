@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import sys
+
+          skill_files = sorted(Path("skills").glob("*/SKILL.md"))
+          if not skill_files:
+              sys.exit("No skills/*/SKILL.md files found.")
+
+          for path in skill_files:
+              text = path.read_text(encoding="utf-8")
+              if not text.startswith("---\n"):
+                  sys.exit(f"{path}: missing YAML frontmatter")
+              parts = text.split("\n---\n", 1)
+              if len(parts) < 2:
+                  sys.exit(f"{path}: unclosed YAML frontmatter")
+              fm = parts[0]
+              for key in ("name:", "description:"):
+                  if key not in fm:
+                      sys.exit(f"{path}: missing required key '{key}'")
+              print(f"OK: {path}")
+          EOF

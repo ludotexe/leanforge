@@ -4,6 +4,7 @@
 
 **Pragmatic minimal-diff software engineering skills for AI coding agents.**
 
+[![CI](https://github.com/ludotexe/leanforge/actions/workflows/ci.yml/badge.svg)](https://github.com/ludotexe/leanforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-2-0ea5e9.svg)](#included-skills)
 
@@ -26,13 +27,10 @@ LeanForge enforces **minimum total complexity**: the smallest complete, safe, an
 
 ## Quickstart
 
-Copy or symlink the skills into your agent's global or project skills directory:
-
 ```bash
-# Global install (example for ~/.agents/skills)
-mkdir -p ~/.agents/skills
-cp -r skills/leanforge ~/.agents/skills/leanforge
-cp -r skills/leanforge-pr ~/.agents/skills/leanforge-pr
+git clone https://github.com/ludotexe/leanforge.git
+mkdir -p ~/.claude/skills   # or ~/.agents/skills
+cp -r leanforge/skills/* ~/.claude/skills/
 ```
 
 Trigger in chat:
@@ -40,6 +38,19 @@ Trigger in chat:
 - **Coding / Bug-fixing:** `/leanforge` (or ask for `leanforge strict` / `leanforge light`)
 - **Read-only checks:** `leanforge review`, `leanforge audit`, or `leanforge debt`
 - **Full PR workflow:** `/leanforge-pr` (requires `git` and authenticated `gh` CLI)
+
+## Try it
+
+| You say | You get |
+| --- | --- |
+| `fix the login redirect bug` | Smallest safe diff, then `Skipped / Unchecked` and `Risks` |
+| `leanforge review` | Ranked findings, each with a failure case |
+
+`leanforge` stays active for the session until you say `disable leanforge` or `normal mode`.
+
+`leanforge-pr` runs only when you invoke it, asks for confirmation before pushing, reviews for at most 5 rounds and leaves the merge to you.
+
+**Not for:** large speculative redesigns or new abstractions nobody asked for.
 
 ## CI Validation
 
@@ -50,3 +61,11 @@ The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci
 Released under the [MIT License](LICENSE).
 
 Created by [@ludotexe](https://github.com/ludotexe).
+
+---
+
+<div align="center">
+
+[All my skills](https://github.com/ludotexe/skills)
+
+</div>

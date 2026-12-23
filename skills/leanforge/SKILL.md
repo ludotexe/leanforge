@@ -8,7 +8,7 @@ description: >
   coding, bug-fixing, refactoring, architecture/dependency selection, or code
   review tasks, or when the user requests lean, minimal, low-bloat, or YAGNI
   solutions. Supports modes: light, standard (default), and strict.
-author: ludotexe
+author: "ludotexe (Lucas Ribeiro Batista)"
 license: MIT
 ---
 

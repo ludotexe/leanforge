@@ -7,7 +7,7 @@ description: >
   until clean. Pushes and posts on GitHub, so invoke only when explicitly
   requested by the user.
 disable-model-invocation: true
-author: ludotexe
+author: "ludotexe (Lucas Ribeiro Batista)"
 license: MIT
 ---
 

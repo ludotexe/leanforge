@@ -2,30 +2,21 @@
 
 # LeanForge
 
-**Pragmatic minimal-diff software engineering skills for AI coding agents.**
+**Makes AI coding agents deliver the smallest change that is complete, safe and readable.**
 
 [![CI](https://github.com/ludotexe/leanforge/actions/workflows/ci.yml/badge.svg)](https://github.com/ludotexe/leanforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-2-0ea5e9.svg)](#included-skills)
+
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md)
 
 </div>
 
----
+## The two skills
 
-## Overview
+- **[`leanforge`](skills/leanforge/SKILL.md)** guides the change: map the impact, choose the shortest path, keep the safety rules, verify, and close by saying what was skipped and what could go wrong.
+- **[`leanforge-pr`](skills/leanforge-pr/SKILL.md)** takes a task all the way to a pull request, in a separate worktree, with tests and an independent review. It needs `git` and an authenticated `gh`.
 
-LeanForge enforces **minimum total complexity**: the smallest complete, safe, and immediately readable diff that solves a task end-to-end without speculative abstractions or bloat.
-
-### Included Skills
-
-- **`leanforge`** ([`skills/leanforge/SKILL.md`](skills/leanforge/SKILL.md))
-  - **4-Phase Execution Protocol:** Impact & blast-radius mapping → Minimal-path selection → Non-negotiable safety/verification invariants → Structured closing report (`Skipped / Unchecked` & `Risks`).
-  - **Modes:** `light`, `standard` (default), and `strict` (challenges premature scope before coding).
-  - **Read-Only Protocols:** `review` (ranked findings with concrete failure cases), `audit` (trust boundaries and high-risk paths), and `debt` (surfaces `tradeoff:` markers).
-- **`leanforge-pr`** ([`skills/leanforge-pr/SKILL.md`](skills/leanforge-pr/SKILL.md))
-  - End-to-end task-to-PR workflow using an isolated `git worktree` and feature branch, test/linter gating, `gh pr create`, and an independent fresh-subagent `leanforge review` loop.
-
-## Quickstart
+## Install
 
 ```bash
 git clone https://github.com/ludotexe/leanforge.git
@@ -33,39 +24,28 @@ mkdir -p ~/.claude/skills   # or ~/.agents/skills
 cp -r leanforge/skills/* ~/.claude/skills/
 ```
 
-Trigger in chat:
-
-- **Coding / Bug-fixing:** `/leanforge` (or ask for `leanforge strict` / `leanforge light`)
-- **Read-only checks:** `leanforge review`, `leanforge audit`, or `leanforge debt`
-- **Full PR workflow:** `/leanforge-pr` (requires `git` and authenticated `gh` CLI)
-
 ## Try it
 
 | You say | You get |
 | --- | --- |
-| `fix the login redirect bug` | Smallest safe diff, then `Skipped / Unchecked` and `Risks` |
-| `leanforge review` | Ranked findings, each with a failure case |
+| `fix the login redirect bug` | The smallest safe change, then `Skipped / Unchecked` and `Risks` |
+| `leanforge review` | Ranked findings, each with a case where it fails |
+| `leanforge audit` | The risky paths of the repository, checked first |
+| `leanforge debt` | Every `tradeoff:` comment left in the code |
+| `/leanforge-pr` | A reviewed pull request, left open for you to merge |
 
-`leanforge` stays active for the session until you say `disable leanforge` or `normal mode`.
+There are three levels: `light`, `standard` (default) and `strict`, which questions the scope before writing code. `leanforge` stays active in the session until you say `disable leanforge` or `normal mode`.
 
-`leanforge-pr` runs only when you invoke it, asks for confirmation before pushing, reviews for at most 5 rounds and leaves the merge to you.
+`leanforge-pr` runs only when you call it, asks before pushing, reviews for at most 5 rounds and never merges.
 
-**Not for:** large speculative redesigns or new abstractions nobody asked for.
+**Not for:** large speculative redesigns or abstractions nobody asked for.
 
-## CI Validation
+## CI
 
-The GitHub Actions workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every `push` and `pull_request` to verify that all `skills/*/SKILL.md` files are non-empty and contain valid frontmatter (`name` and `description`).
+[The workflow](.github/workflows/ci.yml) checks on every push and pull request that each `SKILL.md` has a `name` and a `description`.
 
-## License & Author
+## License and author
 
-Released under the [MIT License](LICENSE).
+[MIT License](LICENSE). Created by [@ludotexe](https://github.com/ludotexe) (Lucas Ribeiro Batista).
 
-Created by [@ludotexe](https://github.com/ludotexe).
-
----
-
-<div align="center">
-
-[All my skills](https://github.com/ludotexe/skills)
-
-</div>
+[More projects](https://github.com/ludotexe)
